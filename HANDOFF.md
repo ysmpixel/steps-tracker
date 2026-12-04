@@ -4,7 +4,7 @@ Cross-platform session state. Read at session start; update before finishing a m
 
 ## Current status & active branch
 - Branch: `main` (only branch), tracking `origin/main` at https://github.com/ysmpixel/steps-tracker.
-- Latest commit: `667a227` "Add walk timer that logs steps at 100 steps per minute". Pushed. Docs files added after it (AGENTS.md, CLAUDE.md, GEMINI.md, HANDOFF.md, README/.gitignore edits) are **not yet committed or pushed**.
+- Latest code commit: `667a227` "Add walk timer that logs steps at 100 steps per minute". Docs (AGENTS.md, CLAUDE.md, GEMINI.md, HANDOFF.md, README/.gitignore edits) were added in `c7c2e5c`. Everything is pushed; working tree clean.
 - App is working: web preview tested at phone size, APK builds and was built from the current code. Not yet tested on a real phone by the assistant; the user installs the APK themselves.
 
 ## Recently completed
@@ -17,7 +17,6 @@ Cross-platform session state. Read at session start; update before finishing a m
 
 ## In progress / next steps
 - Upload the new `StepTracker.apk` (repo root, ~4 MB) to the existing GitHub Release: edit the release, delete the old APK, attach the new one. The user was going to do this in the browser; `gh` is not signed in.
-- Commit and push the documentation files.
 - Optional ideas the user has not asked for: GitHub Actions workflow to build and attach the APK on version tags (user declined for now), signed release build for the Play Store, configurable steps-per-minute pace.
 
 ## Known issues / blockers

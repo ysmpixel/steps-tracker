@@ -26,34 +26,34 @@
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
     font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
   #app { max-width: 480px; margin: 0 auto; height: 100%; display: flex; flex-direction: column; position: relative; overflow: hidden; }
-  main { flex: 1; overflow-y: auto; padding: calc(20px + env(safe-area-inset-top)) 20px 24px; }
+  main { flex: 1; overflow-y: auto; padding: calc(12px + env(safe-area-inset-top)) 20px 12px; }
   .view { display: none; }
   .view.active { display: block; }
-  h1 { font-size: 40px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
-  .sub { color: var(--muted); font-weight: 600; font-size: 18px; margin-top: 2px; }
+  h1 { font-size: 34px; font-weight: 800; margin: 0; letter-spacing: -0.5px; line-height: 1.1; }
+  .sub { color: var(--muted); font-weight: 600; font-size: 16px; margin-top: 2px; }
 
-  /* ring */
-  .ring-wrap { position: relative; width: min(78vw, 340px); aspect-ratio: 1; margin: 28px auto 24px; }
+  /* ring (50% compact size for single-screen fit) */
+  .ring-wrap { position: relative; width: min(39vw, 170px); aspect-ratio: 1; margin: 12px auto; }
   .ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
   .ring-track { stroke: var(--track); }
   .ring-bar { stroke: var(--green); transition: stroke-dashoffset .6s ease; }
-  .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .big { font-size: clamp(48px, 16vw, 68px); font-weight: 800; letter-spacing: -1px; line-height: 1; }
-  .of { color: var(--muted); font-size: 19px; font-weight: 600; margin-top: 8px; }
+  .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; text-align: center; }
+  .big { font-size: clamp(28px, 8vw, 36px); font-weight: 800; letter-spacing: -0.5px; line-height: 1; }
+  .of { color: var(--muted); font-size: 12px; font-weight: 600; margin-top: 4px; }
 
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px 28px 20px 28px; }
-  .card h2 { margin: 0 0 6px; font-size: 22px; font-weight: 800; }
-  .card p { margin: 0; color: var(--muted); font-size: 18px; line-height: 1.4; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px 20px; }
+  .card h2 { margin: 0 0 3px; font-size: 19px; font-weight: 800; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.35; }
 
-  .btn { width: 100%; border: 0; background: var(--green); color: #fff; font: inherit; font-size: 20px; font-weight: 700;
-    border-radius: 24px; height: 84px; margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer; }
+  .btn { width: 100%; border: 0; background: var(--green); color: #fff; font: inherit; font-size: 18px; font-weight: 700;
+    border-radius: 20px; height: 60px; margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; }
   .btn:active { transform: scale(.98); }
-  .btn.secondary { background: var(--green-soft); color: var(--green); height: 56px; font-size: 17px; border-radius: 18px; }
+  .btn.secondary { background: var(--green-soft); color: var(--green); height: 48px; margin-top: 10px; font-size: 16px; border-radius: 16px; }
 
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
-  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 18px; text-align: center; padding: 10px 4px 12px; }
-  .stat span { display: block; color: var(--muted); font-weight: 700; font-size: 15px; }
-  .stat b { font-size: 21px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; text-align: center; padding: 8px 4px 10px; }
+  .stat span { display: block; color: var(--muted); font-weight: 700; font-size: 13px; }
+  .stat b { font-size: 19px; }
 
   /* history */
   .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0 14px; }
@@ -80,10 +80,10 @@
   .hint { color: var(--muted); font-size: 15px; margin-top: 14px; line-height: 1.4; }
 
   /* nav */
-  nav { display: flex; background: #fff; border-top: 1px solid var(--line); padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); }
-  nav button { flex: 1; background: none; border: 0; font: inherit; font-size: 15px; font-weight: 700; color: var(--muted);
-    display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
-  nav button svg { width: 34px; height: 34px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  nav { display: flex; background: #fff; border-top: 1px solid var(--line); padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); }
+  nav button { flex: 1; background: none; border: 0; font: inherit; font-size: 13px; font-weight: 700; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+  nav button svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   nav button.active { color: var(--green); }
   nav button.active svg { fill: currentColor; }
   nav button.active svg.line-only { fill: none; }
@@ -104,11 +104,11 @@
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
   /* walk timer */
-  #walk-panel { display: none; text-align: center; margin-top: 12px; }
-  .walk-time { font-size: 56px; font-weight: 800; letter-spacing: -1px; font-variant-numeric: tabular-nums; line-height: 1.1; }
-  .walk-steps { color: var(--green); font-weight: 700; font-size: 20px; margin-top: 4px; }
-  .walk-note { color: var(--muted); font-size: 14px; margin-top: 4px; }
-  .link { background: none; border: 0; font: inherit; font-weight: 700; color: var(--muted); margin-top: 12px; padding: 8px; cursor: pointer; }
+  #walk-panel { display: none; text-align: center; margin-top: 10px; padding: 12px 16px; }
+  .walk-time { font-size: 40px; font-weight: 800; letter-spacing: -1px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .walk-steps { color: var(--green); font-weight: 700; font-size: 18px; margin-top: 4px; }
+  .walk-note { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .link { background: none; border: 0; font: inherit; font-weight: 700; color: var(--muted); margin-top: 6px; padding: 4px; cursor: pointer; }
 
   /* updater */
   .update-banner { display: none; background: var(--green-soft); border: 1px solid #C6DFCD; border-radius: 18px; padding: 14px 16px; margin-top: 14px; }
@@ -165,7 +165,7 @@
         <div class="walk-time" id="walk-time">00:00</div>
         <div class="walk-steps" id="walk-steps">≈ 0 steps</div>
         <div class="walk-note">Estimated at 100 steps per minute</div>
-        <button class="btn" id="walk-stop" style="height:64px">Stop &amp; Log Steps</button>
+        <button class="btn" id="walk-stop" style="height:50px;margin-top:10px">Stop &amp; Log Steps</button>
         <button class="link" id="walk-discard">Discard walk</button>
       </div>
       <div class="stats">

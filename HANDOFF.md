@@ -14,9 +14,11 @@ Cross-platform session state. Read at session start; update before finishing a m
 - Added walk timer: Start Walk Timer, live elapsed time and estimated steps, Stop & Log Steps adds `round(minutes * 100)` steps to today; Discard walk; survives app close.
 - Added automatic GitHub Release updater (`WorkManager` 12h polling + ETag caching, Android 13+ `POST_NOTIFICATIONS`, `FileProvider` + `REQUEST_INSTALL_PACKAGES` one-tap self-update, `VersionComparator` JUnit tests).
 - Switched to consistent release keystore signing (`Option A`, keystore at `C:\Users\ManojAcharya\.android\steptracker-release.jks`, git-ignored `android/keystore.properties`) and added `.github/workflows/release.yml`.
+- Reduced Today step counter ring by 50% (`min(39vw, 170px)`) and tightened Today spacing in `www/index.html` so everything fits on one screen without scrolling.
 
 ## In progress / next steps
-- Release `v2.1.0` triggered via `.github/workflows/release.yml` with Option A signing secrets configured in `ysmpixel/steps-tracker`; verify on phone that the installed `v2.0.0` app receives the GitHub update notification and upgrades in place.
+- End-to-end auto-update verified on device (`v2.0.0` received the GitHub `v2.1.0` notification, downloaded `StepTracker.apk`, and installed `v2.1.0` in place).
+- Future releases: commit changes, tag (`git tag v2.x.y`), and `git push origin main --tags` (or `git push origin v2.x.y`).
 
 ## Known issues / blockers
 - None blocking local or CI builds. Data is stored in the app's `localStorage`; future Option A updates install in place without losing data.

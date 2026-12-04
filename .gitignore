@@ -7,3 +7,8 @@ android/build/
 android/app/build/
 android/capacitor-cordova-android-plugins/
 android/.idea/
+
+# Local agent state
+CLAUDE.local.md
+.claude/settings.local.json
+.gemini/settings.json

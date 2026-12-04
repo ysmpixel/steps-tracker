@@ -7,6 +7,9 @@ android/build/
 android/app/build/
 android/capacitor-cordova-android-plugins/
 android/.idea/
+android/keystore.properties
+*.jks
+*.keystore
 
 # Local agent state
 CLAUDE.local.md

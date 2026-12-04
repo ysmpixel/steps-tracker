@@ -109,6 +109,17 @@
   .walk-steps { color: var(--green); font-weight: 700; font-size: 20px; margin-top: 4px; }
   .walk-note { color: var(--muted); font-size: 14px; margin-top: 4px; }
   .link { background: none; border: 0; font: inherit; font-weight: 700; color: var(--muted); margin-top: 12px; padding: 8px; cursor: pointer; }
+
+  /* updater */
+  .update-banner { display: none; background: var(--green-soft); border: 1px solid #C6DFCD; border-radius: 18px; padding: 14px 16px; margin-top: 14px; }
+  .update-banner.show { display: block; }
+  .update-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .update-head b { display: block; font-size: 17px; color: var(--over); }
+  .update-head small { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; line-height: 1.35; }
+  .update-close { background: none; border: 0; color: var(--muted); font-size: 22px; line-height: 1; padding: 0 4px; cursor: pointer; }
+  .update-btn { background: var(--green); color: #fff; height: 46px; font-size: 16px; border-radius: 14px; margin-top: 12px; }
+  .update-btn:disabled { opacity: .65; cursor: default; }
+  .version-row { display: none; align-items: center; justify-content: space-between; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -118,6 +129,16 @@
     <section class="view active" id="view-today">
       <h1>Today</h1>
       <div class="sub" id="today-date"></div>
+      <div class="update-banner" id="update-banner">
+        <div class="update-head">
+          <div>
+            <b id="update-title">Update available</b>
+            <small id="update-sub">A new version is ready on GitHub.</small>
+          </div>
+          <button class="update-close" id="update-dismiss" aria-label="Dismiss">&times;</button>
+        </div>
+        <button class="btn update-btn" id="update-action">Download &amp; Install</button>
+      </div>
       <div class="ring-wrap">
         <svg viewBox="0 0 200 200">
           <circle class="ring-track" cx="100" cy="100" r="90" fill="none" stroke-width="16"/>
@@ -182,6 +203,10 @@
       </div>
       <button class="btn" id="goal-save" style="height:64px">Save Goal</button>
       <p class="hint">This goal stays active every day until you change it. Past days are compared against the goal you have set now.</p>
+      <div class="version-row" id="version-row">
+        <span id="app-version">Version —</span>
+        <button class="link" id="check-updates-btn" style="margin:0;padding:4px 0;color:var(--green)">Check for updates</button>
+      </div>
     </section>
   </main>
 
@@ -368,7 +393,103 @@
   function renderAll() { renderToday(); renderHistory(); renderGoal(); renderWalk(); }
   renderAll();
   // roll over at midnight / when app returns to foreground
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) renderAll(); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      renderAll();
+      if (updater) runUpdateCheck(false);
+    }
+  });
+
+  // ---- Auto-updater (Android Capacitor plugin; no-op in plain browser) ----
+  const updater = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AppUpdater;
+  let latestUpdate = null;
+  let dismissedVersion = null;
+  let downloading = false;
+
+  function showUpdateBanner(info) {
+    latestUpdate = info;
+    $('update-title').textContent = `Step Tracker v${info.latestVersion} available`;
+    const noteLine = (info.notes || '').split('\n').map(l => l.trim()).find(Boolean);
+    $('update-sub').textContent = noteLine || `Current version: v${info.currentVersion}. Tap below to update.`;
+    $('update-action').textContent = info.apkUrl ? 'Download & Install' : 'View Release on GitHub';
+    $('update-action').disabled = false;
+    $('update-banner').classList.add('show');
+  }
+
+  async function runUpdateCheck(force) {
+    if (!updater) return;
+    try {
+      const info = await updater.checkForUpdate({ force: !!force });
+      if (info && info.updateAvailable && (force || info.latestVersion !== dismissedVersion)) {
+        showUpdateBanner(info);
+      } else if (force) {
+        toast(`You're on the latest version (v${info.currentVersion})`);
+      }
+    } catch (e) {
+      if (force) toast('Could not check GitHub for updates');
+    }
+  }
+
+  if (updater) {
+    $('version-row').style.display = 'flex';
+    updater.getAppInfo().then(info => {
+      if (info && info.versionName) $('app-version').textContent = `Version v${info.versionName}`;
+    }).catch(() => {});
+
+    if (!localStorage.getItem('stepTracker.notifAsked')) {
+      localStorage.setItem('stepTracker.notifAsked', '1');
+      updater.requestNotificationPermission().catch(() => {});
+    }
+
+    updater.addListener('updateDownloadProgress', ({ percent }) => {
+      if (!downloading) return;
+      $('update-action').textContent = percent >= 0 ? `Downloading ${percent}%...` : 'Downloading...';
+    });
+
+    const handleTap = () => {
+      dismissedVersion = null;
+      show('today');
+      runUpdateCheck(true);
+    };
+    updater.addListener('updateNotificationTapped', handleTap);
+    updater.consumePendingUpdateTap().then(res => {
+      if (res && res.tapped) handleTap();
+      else runUpdateCheck(false);
+    }).catch(() => runUpdateCheck(false));
+
+    $('update-dismiss').onclick = () => {
+      if (latestUpdate) dismissedVersion = latestUpdate.latestVersion;
+      $('update-banner').classList.remove('show');
+    };
+
+    $('update-action').onclick = async () => {
+      if (!latestUpdate || downloading) return;
+      if (!latestUpdate.apkUrl) {
+        if (latestUpdate.htmlUrl) window.open(latestUpdate.htmlUrl, '_blank');
+        return;
+      }
+      downloading = true;
+      $('update-action').disabled = true;
+      $('update-action').textContent = 'Downloading...';
+      try {
+        const res = await updater.downloadAndInstall({ apkUrl: latestUpdate.apkUrl });
+        if (res && res.status === 'needs_install_permission') {
+          toast('Enable "Allow from this source", then tap Install');
+          $('update-action').textContent = 'Allow & Tap to Install';
+        } else {
+          $('update-action').textContent = 'Install Update';
+        }
+      } catch (e) {
+        toast('Download failed — try again');
+        $('update-action').textContent = 'Retry Download';
+      } finally {
+        downloading = false;
+        $('update-action').disabled = false;
+      }
+    };
+
+    $('check-updates-btn').onclick = () => runUpdateCheck(true);
+  }
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

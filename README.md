@@ -7,25 +7,32 @@ A simple Android app to log the steps you walk each day and see how many are sti
 - Quick add: +28, +50, +100, +500, or type any number
 - History: last 30 days, tap a day to correct it
 - Goal: set a daily target that stays active until you change it
+- Auto-updates: checks `ysmpixel/steps-tracker` GitHub Releases in the background (`WorkManager`) and on launch, notifies on new versions, and downloads/installs `StepTracker.apk` in-app
 - Manual entry, no account, data stored on the device
 
 ## Prerequisites
 
 - Node.js and npm
 - Android Studio (provides the JDK and the Android SDK). The build script expects the JDK at `C:\Program Files\Android\Android Studio\jbr` and the SDK at `%LOCALAPPDATA%\Android\Sdk`.
-- No environment variables or `.env` file are needed.
+- No `.env` file is needed. Local release signing reads `android/keystore.properties` (git-ignored) if present, otherwise `build-apk.ps1` falls back to a debug APK.
 
 ## Build the APK (Windows)
 
 ```bash
 npm install
-npx cap sync android
 powershell -ExecutionPolicy Bypass -File build-apk.ps1
 ```
 
-The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. Copy it to your phone and open it to install (allow installs from that source).
+`build-apk.ps1` runs `npx cap sync android`, builds the signed release APK (when `android/keystore.properties` exists) or debug APK, and copies it to `StepTracker.apk` in the repo root.
 
-The web app lives in `www/`; run `npx cap sync android` after editing it.
+## Automated GitHub Releases
+
+Pushing a version tag (e.g. `git tag v2.1.0 && git push origin v2.1.0`) triggers `.github/workflows/release.yml` to build a signed `StepTracker.apk` and publish a GitHub Release automatically. Configure these repository secrets in GitHub (`Settings -> Secrets and variables -> Actions`):
+
+- `ANDROID_KEYSTORE_BASE64`
+- `KEYSTORE_PASSWORD`
+- `KEY_ALIAS`
+- `KEY_PASSWORD`
 
 ## Try it in a browser
 

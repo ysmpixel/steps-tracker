@@ -3,28 +3,23 @@
 Cross-platform session state. Read at session start; update before finishing a major task.
 
 ## Current status & active branch
-- Branch: `main` (only branch), tracking `origin/main` at https://github.com/ysmpixel/steps-tracker.
-- Latest code commit: `667a227` "Add walk timer that logs steps at 100 steps per minute". Docs (AGENTS.md, CLAUDE.md, GEMINI.md, HANDOFF.md, README/.gitignore edits) were added in `c7c2e5c`. Everything is pushed; working tree clean.
-- App is working: web preview tested at phone size, APK builds and was built from the current code. Not yet tested on a real phone by the assistant; the user installs the APK themselves.
+- Source of truth folder: `C:\Projects\05-mobile-desktop\step-tracker-android` (transferred from `C:\Users\ManojAcharya\Projects\Claude\step-tracker-android`, tracking `origin/main` at `https://github.com/ysmpixel/steps-tracker`).
+- Latest implemented feature: Automatic GitHub Release update checker + background notifications + one-tap in-app APK installer + release-signed APK build + `.github/workflows/release.yml` CI pipeline.
 
 ## Recently completed
 - Built the app from the user's design: Today (progress ring, "steps due today", Log Steps, Goal/Done/Due tiles), History (last 30 days, tap a day to correct it), Goal (persistent daily target).
-- Wrapped it with Capacitor into an Android debug APK with a green footprint launcher icon.
+- Wrapped it with Capacitor into an Android APK with a green footprint launcher icon.
 - Created GitHub repo `ysmpixel/steps-tracker` and pushed the source (APK excluded via `.gitignore`).
 - Log Steps quick-add options changed to +28, +50, +100, +500.
 - Added walk timer: Start Walk Timer, live elapsed time and estimated steps, Stop & Log Steps adds `round(minutes * 100)` steps to today; Discard walk; survives app close.
-- Installed GitHub CLI (`gh` 2.104.0); sign-in not completed.
+- Added automatic GitHub Release updater (`WorkManager` 12h polling + ETag caching, Android 13+ `POST_NOTIFICATIONS`, `FileProvider` + `REQUEST_INSTALL_PACKAGES` one-tap self-update, `VersionComparator` JUnit tests).
+- Switched to consistent release keystore signing (`Option A`, keystore at `C:\Users\ManojAcharya\.android\steptracker-release.jks`, git-ignored `android/keystore.properties`) and added `.github/workflows/release.yml`.
 
 ## In progress / next steps
-- Upload the new `StepTracker.apk` (repo root, ~4 MB) to the existing GitHub Release: edit the release, delete the old APK, attach the new one. The user was going to do this in the browser; `gh` is not signed in.
-- Optional ideas the user has not asked for: GitHub Actions workflow to build and attach the APK on version tags (user declined for now), signed release build for the Play Store, configurable steps-per-minute pace.
+- Release `v2.1.0` triggered via `.github/workflows/release.yml` with Option A signing secrets configured in `ysmpixel/steps-tracker`; verify on phone that the installed `v2.0.0` app receives the GitHub update notification and upgrades in place.
 
 ## Known issues / blockers
-- Gradle fails from an agent's sandboxed shell ("Unable to establish loopback connection"); builds work in the user's terminal via `build-apk.ps1`.
-- `gh auth login` not completed. An earlier attempt ended in `access_denied`; browser sign-in via the in-app browser pane and Claude in Chrome did not work. Pushing with plain `git` works via Git Credential Manager (a stale cached credential once caused a 403; fixed with `cmdkey /delete:git:https://github.com`).
-- Debug-signed APKs from different machines/builds have different signing keys; installing one over another can fail, requiring an uninstall (which erases data).
-- No automated tests or linter.
-- Data is only in the app's local storage; uninstalling erases history.
+- None blocking local or CI builds. Data is stored in the app's `localStorage`; future Option A updates install in place without losing data.
 
 ## Key architectural decisions
 - Single-file vanilla web app wrapped by Capacitor (chosen over Expo/React Native for speed; Android SDK and Android Studio JDK were already installed).

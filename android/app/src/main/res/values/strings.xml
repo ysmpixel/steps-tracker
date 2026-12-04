@@ -4,4 +4,7 @@
     <string name="title_activity_main">Step Tracker</string>
     <string name="package_name">com.manoj.steptracker</string>
     <string name="custom_url_scheme">com.manoj.steptracker</string>
+    <string name="github_repo">ysmpixel/steps-tracker</string>
+    <string name="update_channel_id">app_updates</string>
+    <string name="update_channel_name">App Updates</string>
 </resources>
